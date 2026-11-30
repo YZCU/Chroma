@@ -129,73 +129,18 @@ Chroma is evaluated on the UAV multispectral benchmark **MUST** and four ground-
 <p align="center"><img src="assets/fig/mssot_curves.png" width="95%"></p>
 <p align="center"><em>Precision and success plots on MSSOT.</em></p>
 
-## Environment
+## Code
 
-<p align="justify">Run the following commands from the repository root:</p>
-
-```bash
-conda create -n chroma python=3.10 -y
-conda activate chroma
-
-pip install -r requirements.txt
-```
-
-## Data
-
-<p align="justify">Download <a href="https://github.com/q2479036243/MUST-Multispectral-UAV-Single-Object-Tracking">MUST</a> and arrange the training and test sequences as follows, with each eight-band frame stored as an H&times;W&times;8 array:</p>
-
-```text
-data/
-└── MUST/
-    ├── train/
-    │   └── <sequence>/
-    │       ├── 0001.npy
-    │       ├── ...
-    │       └── groundtruth_rect.txt
-    └── test/
-        └── <sequence>/
-            ├── 0001.npy
-            ├── ...
-            └── groundtruth_rect.txt
-```
-
-<p align="justify">Chroma is trained on the 160 training sequences of MUST and tested on its 90 test sequences. For custom paths, update <code>lib/train/admin/local.py</code> and <code>lib/test/evaluation/local.py</code>.</p>
+<p align="justify">The training, testing, and evaluation code will be released soon. The raw tracking results of Chroma on the 90 MUST test sequences are provided in <code>results/MUST/</code>.</p>
 
 ## Weights
 
-<p align="justify">Download <a href="https://drive.google.com/file/d/1vuCxHgmruEWphiiEZ5ptJi6uiWRWRbo6/view?usp=sharing">Chroma_weights.zip</a> from Google Drive and extract it in the repository root. The following files are then in <code>modelweight/</code>:</p>
+<p align="justify">Download <a href="https://drive.google.com/file/d/1vuCxHgmruEWphiiEZ5ptJi6uiWRWRbo6/view?usp=sharing">Chroma_weights.zip</a> from Google Drive. It contains the following files:</p>
 
 | File | Use |
 | :--- | :--- |
 | `pretrainedmodel.pth` | Starting point of training: HiViT-Base tracking weights pretrained on GOT-10k, TrackingNet, LaSOT, and COCO |
 | `final_model.tar` | Final Chroma model for testing |
-
-## Training
-
-```bash
-python tracking/train.py --config chroma --save_dir ./output
-```
-
-## Testing
-
-```bash
-python tracking/test.py --checkpoint modelweight/final_model.tar
-```
-
-<p align="justify">Results are saved to <code>output/results/MUST/</code>, and sequences that already have a result file are skipped.</p>
-
-| Option | Meaning |
-| :--- | :--- |
-| `--sequence <name>` | Run one or more sequences |
-| `--threads 3` | Run sequences in parallel processes |
-
-## Evaluation
-
-<p align="justify">The following command evaluates the results in this repository and reproduces the MUST results above:</p>
-
-```bash
-python tracking/evaluate.py --results_dir results/MUST
-```
 
 ## Acknowledgements
 
